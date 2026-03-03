@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Femme — Эстетика и Внутренняя Гармония</title>
+    
+    <!-- Элегантные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Анимации при скролле -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-color: #fcfaf8;
+            --accent-color: #b08d74;
+            --text-dark: #2a2a2a;
+            --overlay-dark: rgba(28, 25, 23, 0.45);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            cursor: none; /* Кастомный курсор */
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+        /* Кастомный курсор */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+            mix-blend-difference: difference;
+        }
+
+        /* Геро-секция с абстрактным фоном (шелк/свет) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(var(--overlay-dark), var(--overlay-dark)), 
+                        url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        /* Секция ценностей */
+        .value-card {
+            background: white;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(176, 141, 116, 0.12);
+            border-color: var(--accent-color);
+        }
+
+        /* Интерактивная зона Сад слов */
+        .garden-area {
+            min-height: 500px;
+            background: #fff;
+            position: relative;
+            cursor: crosshair;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+
+        .bloom-text {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--accent-color);
+            pointer-events: none;
+            animation: floatAndFade 3.5s ease-out forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes floatAndFade {
+            0% { transform: scale(0.6) translateY(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: scale(1.4) translateY(-140px); opacity: 0; }
+        }
+
+        /* Навигация */
+        nav { transition: all 0.5s ease; }
+        .nav-active { background: white; color: black; box-shadow: 0 4px 20px rgba(0,0,0,0.04); padding-top: 1.2rem; padding-bottom: 1.2rem; }
+
+        .image-reveal {
+            overflow: hidden;
+            position: relative;
+        }
+        .image-reveal img {
+            transition: transform 1.5s ease;
+        }
+        .image-reveal:hover img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <!-- Навигация -->
+    <nav id="mainNav" class="fixed w-full z-50 px-12 py-10 flex justify-between items-center text-white">
+        <div class="text-2xl tracking-[0.5em] uppercase serif font-light">Ethereal</div>
+        <div class="hidden md:flex space-x-12 uppercase text-[10px] tracking-[0.4em] font-medium">
+            <a href="#philosophy" class="hover:text-accent transition duration-300">Философия</a>
+            <a href="#values" class="hover:text-accent transition duration-300">Ценности</a>
+            <a href="#interactive" class="hover:text-accent transition duration-300">Сад</a>
+            <a href="#resources" class="hover:text-accent transition duration-300">Мир</a>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <header class="hero">
+        <div data-aos="fade-up" data-aos-duration="2000">
+            <span class="uppercase tracking-[0.7em] text-[10px] mb-8 block opacity-70">Inner Power Project</span>
+            <h1 class="text-7xl md:text-[10rem] italic font-extralight mb-6 leading-none">Суть</h1>
+            <div class="w-px h-24 bg-white/40 mx-auto my-8"></div>
+            <p class="text-sm tracking-[0.3em] font-light max-w-xl mx-auto opacity-80 uppercase leading-relaxed">
+                Гармония за гранью видимого
+            </p>
+        </div>
+    </header>
+
+    <!-- Философия -->
+    <section id="philosophy" class="py-40 px-8 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-24 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-5xl md:text-7xl italic mb-12 leading-tight">Красота — это состояние ума</h2>
+                <p class="text-stone-500 font-light leading-loose text-lg mb-10">
+                    Мы отошли от внешних стандартов, чтобы исследовать то, что наполняет образ смыслом. Это не портрет на холсте, а свет, проходящий сквозь него. Это умение слышать себя в тишине и созидать мир из состояния покоя.
+                </p>
+                <div class="flex space-x-4 italic serif text-xl text-stone-400">
+                    <span>#Сила</span>
+                    <span>#Легкость</span>
+                    <span>#Мудрость</span>
+                </div>
+            </div>
+            <div class="image-reveal rounded-2xl" data-aos="zoom-in">
+                <!-- Абстрактное фото: цветы и ткани -->
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Абстрактная эстетика" class="w-full h-[600px] object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Ценности с описанием -->
+    <section id="values" class="py-32 bg-[#f4f1ee]">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="mb-24 text-center" data-aos="fade-down">
+                <h2 class="text-5xl italic mb-6">Грани совершенства</h2>
+                <div class="w-16 h-px bg-stone-300 mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Интеллект -->
+                <div class="value-card p-12" data-aos="fade-up">
+                    <h3 class="text-2xl italic mb-6 text-stone-800">Интеллект</h3>
+                    <p class="text-sm text-stone-500 leading-8 font-light italic">
+                        Способность глубоко чувствовать мир и анализировать его через призму интуиции. Это ясность целей и осознанность каждого принятого решения.
+                    </p>
+                </div>
+
+                <!-- Грация -->
+                <div class="value-card p-12" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl italic mb-6 text-stone-800">Грация</h3>
+                    <p class="text-sm text-stone-500 leading-8 font-light italic">
+                        Не внешняя поза, а внутренняя плавность. Это достоинство в мелочах и умение нести себя миру с благородством, которое невозможно имитировать.
+                    </p>
+                </div>
+
+                <!-- Лидерство -->
+                <div class="value-card p-12" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl italic mb-6 text-stone-800">Лидерство</h3>
+                    <p class="text-sm text-stone-500 leading-8 font-light italic">
+                        Мягкое влияние, которое вдохновляет. Способность создавать среду, в которой расцветают другие, оставаясь при этом верной своим идеалам.
+                    </p>
+                </div>
+
+                <!-- Эмпатия -->
+                <div class="value-card p-12" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl italic mb-6 text-stone-800">Эмпатия</h3>
+                    <p class="text-sm text-stone-500 leading-8 font-light italic">
+                        Дар понимания другого без лишних слов. Это фундамент истинной близости и мудрости, позволяющий созидать мир через доброту и принятие.
+                    </p>
+                </div>
+
+                <!-- Эстетика -->
+                <div class="value-card p-12" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="text-2xl italic mb-6 text-stone-800">Эстетика</h3>
+                    <p class="text-sm text-stone-500 leading-8 font-light italic">
+                        Стремление к чистоте линий и гармонии в окружении. Эстетика — это отражение внутреннего порядка и любви к прекрасному во всех его проявлениях.
+                    </p>
+                </div>
+
+                <!-- Созидание -->
+                <div class="value-card p-12" data-aos="fade-up" data-aos-delay="500">
+                    <h3 class="text-2xl italic mb-6 text-stone-800">Созидание</h3>
+                    <p class="text-sm text-stone-500 leading-8 font-light italic">
+                        Творческий подход к собственной жизни. Умение превращать повседневность в произведение искусства, находя вдохновение в каждом дне.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивный сад -->
+    <section id="interactive" class="py-40 px-8 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl italic mb-4">Сад Вдохновения</h2>
+                <p class="text-xs uppercase tracking-[0.4em] text-stone-400">Нажмите на холст, чтобы посеять мысль</p>
+            </div>
+            
+            <div id="garden" class="garden-area shadow-2xl shadow-stone-200 border border-stone-100 flex items-center justify-center" data-aos="zoom-in">
+                <span class="opacity-10 text-[10px] tracking-[1em] uppercase font-light pointer-events-none">Mindful Interaction</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ресурсы -->
+    <section id="resources" class="py-40 px-8 max-w-4xl mx-auto">
+        <h2 class="text-5xl italic mb-20 text-center" data-aos="fade-up">Мировые ресурсы</h2>
+        
+        <div class="divide-y divide-stone-100">
+            <a href="https://www.unwomen.org/ru" target="_blank" class="group flex items-end justify-between py-12 hover:text-stone-400 transition-all duration-500" data-aos="fade-right">
+                <div>
+                    <span class="text-[9px] uppercase tracking-widest opacity-40 mb-3 block">01 / Глобальное влияние</span>
+                    <span class="text-3xl font-light italic">ООН-Женщины</span>
+                </div>
+                <div class="text-4xl group-hover:translate-x-4 transition-transform duration-500">→</div>
+            </a>
+
+            <a href="https://www.vogue.com" target="_blank" class="group flex items-end justify-between py-12 hover:text-stone-400 transition-all duration-500" data-aos="fade-right" data-aos-delay="100">
+                <div>
+                    <span class="text-[9px] uppercase tracking-widest opacity-40 mb-3 block">02 / Культурный код</span>
+                    <span class="text-3xl font-light italic">Vogue Global</span>
+                </div>
+                <div class="text-4xl group-hover:translate-x-4 transition-transform duration-500">→</div>
+            </a>
+
+            <a href="https://www.forbes.com/women" target="_blank" class="group flex items-end justify-between py-12 hover:text-stone-400 transition-all duration-500" data-aos="fade-right" data-aos-delay="200">
+                <div>
+                    <span class="text-[9px] uppercase tracking-widest opacity-40 mb-3 block">03 / Стратегия успеха</span>
+                    <span class="text-3xl font-light italic">Forbes Women</span>
+                </div>
+                <div class="text-4xl group-hover:translate-x-4 transition-transform duration-500">→</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="py-32 bg-[#1c1917] text-stone-400 text-center">
+        <div class="text-3xl serif italic text-stone-200 mb-8 tracking-widest">Ethereal Project</div>
+        <p class="text-[10px] tracking-[0.6em] uppercase mb-12 opacity-50 italic">Essence Over Appearance</p>
+        <div class="text-[8px] tracking-[0.3em] opacity-20 uppercase">All rights reserved &copy; 2024</div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1500, once: true });
+
+        // Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        // Sticky Nav logic
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-active');
+            } else {
+                nav.classList.remove('nav-active');
+            }
+        });
+
+        // Garden Interaction
+        const garden = document.getElementById('garden');
+        const concepts = ['Грация', 'Интеллект', 'Мудрость', 'Сила', 'Эстетика', 'Свет', 'Гармония', 'Суть', 'Душа', 'Мир'];
+
+        garden.addEventListener('mousedown', (e) => {
+            const rect = garden.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const span = document.createElement('span');
+            span.className = 'bloom-text';
+            span.innerText = concepts[Math.floor(Math.random() * concepts.length)];
+            span.style.left = `${x}px`;
+            span.style.top = `${y}px`;
+            span.style.fontSize = `${Math.random() * (26 - 16) + 16}px`;
+
+            garden.appendChild(span);
+            setTimeout(() => span.remove(), 3500);
+        });
+    </script>
+</body>
+</html>
